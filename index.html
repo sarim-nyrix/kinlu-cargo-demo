@@ -26,15 +26,24 @@ button.pri{background:var(--v);border-color:var(--v);color:#fff}button:disabled{
 </head>
 <body>
 <style>
-header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding:11px max(16px,1.8vw);display:flex;gap:10px 18px;align-items:center}
-.logo{font-weight:700;font-size:22px;letter-spacing:-.02em}.logo b{color:var(--v)}.prod{font-weight:600;border-left:1px solid var(--line);padding-left:16px;white-space:nowrap}.prod i{font-style:normal;color:var(--v)}
-nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}nav a{flex:none;padding:10px 12px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:500;font-size:14px}nav a.on{background:var(--v);color:#fff}
+:root{--sw:236px}body.min{--sw:68px}
+body{padding-left:var(--sw)}
+.side{position:fixed;inset:0 auto 0 0;width:var(--sw);background:#fff;border-right:1px solid var(--line);z-index:15;display:flex;flex-direction:column;overflow:hidden auto}
+.brand{height:60px;flex:none;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--line);font-weight:700;font-size:17px;white-space:nowrap}.brand i{font-style:normal;color:var(--v);margin:0 .3em}.brand em{font-style:normal;color:var(--v)}
+nav{padding:14px 12px;display:grid;gap:18px;align-content:start;flex:1}.gp{display:grid;gap:2px}.gl{font-size:13px;color:var(--mute);padding:0 10px 4px;white-space:nowrap}
+nav a{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}nav a:hover{background:var(--bg)}nav a.on{background:var(--p2);color:#4A32AE;font-weight:600}
+nav svg,.ib svg,#fold svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}nav a:not(.on) svg{color:var(--mute)}
+.sf{flex:none;padding:12px;border-top:1px solid var(--line)}#fold{width:100%;border:0;background:none;display:flex;align-items:center;gap:12px;padding:0 10px;color:var(--mute);white-space:nowrap}#fold:hover{background:var(--bg)}
+.min .brand{justify-content:center;padding:0}.min .brand span,.min nav a span,.min #fold span{display:none}.min .gl{visibility:hidden;height:0;padding:0;margin-top:-6px;border-top:1px solid var(--line);overflow:hidden}.min .gp:not(:first-child) .gl{visibility:visible;font-size:0;margin:0 6px 8px}.min nav a,.min #fold{justify-content:center;padding:0}.min #fold svg{transform:scaleX(-1)}
+header{position:sticky;top:0;z-index:9;height:60px;background:#fff;border-bottom:1px solid var(--line);padding:0 max(16px,1.8vw);display:flex;gap:14px;align-items:center}
+.cr{flex:1;font-size:15px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cr b{color:var(--ink);font-weight:600}.cr i{font-style:normal;margin:0 8px}
 .syn{font-size:13px;font-weight:600;color:var(--y);background:#FBF1DA;padding:5px 10px;border-radius:8px;white-space:nowrap}
-@media(max-width:1180px){header{flex-wrap:wrap;position:static}nav{order:5;flex-basis:100%}.syn{margin-left:auto}}@media(max-width:560px){.logo{display:none}.prod{border:0;padding:0}.syn{font-size:12px;padding:4px 8px}}
-</style>
-<header><div class="logo">nyrix<b>.</b></div><div class="prod">KINLU <i>|</i> CARGO</div>
-<nav id="nav" aria-label="Screens"><a href="#desk">Live desk</a><a href="#signals">Signals</a><a href="#combos">Combinations</a><a href="#map">Map</a><a href="#queue">Tomorrow's risk</a><a href="#cause">Cause</a><a href="#support">Support board</a><a href="#proof">Proof pack</a></nav>
-<span class="syn">Concept, synthetic data</span><button class="pri" id="start">Start demo</button></header>
+.ib{display:none;width:44px;padding:0;place-items:center}.veil{display:none}
+#sig{height:calc(100vh - 60px)!important}#dbar{left:calc(50% + var(--sw)/2)!important;width:min(860px,calc(94vw - var(--sw)))!important}
+@media(max-width:1180px){:root,body.min{--sw:0px}.side{width:264px;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s}.open .side{transform:none;visibility:visible}.open .veil{display:block;position:fixed;inset:0;background:rgba(20,27,58,.35);z-index:14}.ib{display:grid}.sf{display:none}.min .brand{justify-content:flex-start;padding:0 20px}.min .brand span,.min nav a span{display:inline}.min nav a{justify-content:flex-start;padding:0 10px}}
+.cy{display:none}@media(max-width:560px){.cx{display:none}.cy{display:inline}header{gap:8px;padding:0 8px}.syn{padding:4px 6px!important}.cr span{display:none}.syn{font-size:12px;padding:4px 8px}#start{padding:0 12px}}
+</style><aside class="side" id="side"><div class="brand">K<span>INLU<i>|</i><em>CARGO</em></span></div><nav id="nav" aria-label="Screens"><div class="gp" role="group" aria-label="Today"><span class="gl">Today</span><a href="#desk" title="Live desk" data-g="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 2-2 2.500-5 2.500"/></svg><span>Live desk</span></a><a href="#queue" title="Tomorrow's risk" data-g="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.800 20h18.400z"/><path d="M12 10v4.500M12 17.300v.2"/></svg><span>Tomorrow's risk</span></a><a href="#support" title="Support board" data-g="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.500"/><rect x="14" y="4" width="7" height="16" rx="1.500"/><path d="M10 12h4"/></svg><span>Support board</span></a></div><div class="gp" role="group" aria-label="Investigate"><span class="gl">Investigate</span><a href="#cause" title="Cause" data-g="Investigate"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6.500c5 0 5 5.500 10 5.500M7 17.500c5 0 5-5.500 10-5.500"/></svg><span>Cause</span></a><a href="#map" title="Map" data-g="Investigate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>Map</span></a><a href="#signals" title="Signals" data-g="Investigate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Signals</span></a><a href="#combos" title="Combinations" data-g="Investigate"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5.500"/><circle cx="15" cy="15" r="5.500"/></svg><span>Combinations</span></a></div><div class="gp" role="group" aria-label="Results"><span class="gl">Results</span><a href="#proof" title="Proof pack" data-g="Results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12.500 16V8M17 16v-6"/></svg><span>Proof pack</span></a></div></nav><div class="sf"><button id="fold" aria-expanded="true" aria-label="Collapse menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6l-6 6 6 6M19 6l-6 6 6 6"/></svg><span>Collapse menu</span></button></div></aside><div class="veil" id="veil"></div>
+<header><button class="ib" id="mb" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="cr" id="cr"></div><span class="syn"><span class="cx">Concept, synthetic data</span><span class="cy">Synthetic data</span></span><button class="pri" id="start">Start demo</button></header>
 
 <style>
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -328,6 +337,14 @@ $('#copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(N.
 addEventListener('hashchange',()=>show(location.hash.slice(1)));addEventListener('resize',()=>({combos:wheel,queue:drawTL,cause:flow,proof:()=>day==1?(matrix(),curves()):field()})[view]?.());
 const boot=d=>{if(d&&d.done){done=d.done;drafts=d.drafts||{}}show(location.hash.slice(1))},hot=window.claude?.hot;hot?.snapshot?.(()=>({done,drafts}));hot?.ready?hot.ready(boot):boot();
 setInterval(deskStep,1500);requestAnimationFrame(net);
+
+// classic layout: side menu
+(()=>{const B=document.body,mb=$('#mb'),fo=$('#fold');
+const cr=()=>{const a=$('#nav a.on');if(a)$('#cr').innerHTML='<span>'+a.dataset.g+'<i>/</i></span><b>'+a.textContent+'</b>'};
+const op=o=>{B.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.onclick=()=>{op(true);$('#nav a.on').focus()};$('#veil').onclick=()=>op(false);addEventListener('keydown',e=>{if(e.key=='Escape'&&B.classList.contains('open')){op(false);mb.focus()}});
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>op(false)));new MutationObserver(cr).observe($('#nav'),{subtree:true,attributes:true,attributeFilter:['class']});cr();
+fo.onclick=()=>{const m=B.classList.toggle('min');fo.setAttribute('aria-expanded',!m);fo.setAttribute('aria-label',m?'Expand menu':'Collapse menu');dispatchEvent(new Event('resize'))}})();
 }
 </script>
 </body>
